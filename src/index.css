@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-vod-bg text-white font-body;
+  }
+
+  * {
+    @apply border-vod-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-vod-accent hover:bg-vod-accent-hover text-white font-semibold py-2 px-6 rounded-lg transition-all duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-vod-border text-white hover:bg-white/5 font-medium py-2 px-6 rounded-lg transition-all duration-200;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-vod-accent to-vod-pink bg-clip-text text-transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a3e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4e;
+}
+
+input, textarea, select {
+  @apply bg-vod-card border-vod-border text-white;
+}
+
+.skeleton {
+  @apply bg-gradient-to-r from-vod-card via-vod-surface to-vod-card animate-pulse rounded;
+}
+
+.danmaku-item {
+  position: absolute;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: danmaku-scroll 8s linear forwards;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+@keyframes danmaku-scroll {
+  from {
+    transform: translateX(100%);
+    left: 0;
+  }
+  to {
+    transform: translateX(-100%);
+    left: 0;
+  }
+}
